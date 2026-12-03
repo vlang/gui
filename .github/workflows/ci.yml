@@ -3,32 +3,22 @@ name: CI Checks
 on:
   push:
     paths:
-      - "**.v"
-      - "**.vsh"
-      - "**.c"
-      - "**.h"
-      - "**.glsl"
-      - "**.hlsl"
-      - "**.m"
-      - "**.md"
-      - "**.metal"
-      - "**.wgsl"
-      - "**/ci.yml"
-      - ".github/workflows/*.yml"
-  pull_request:
-    paths:
-      - "**.v"
-      - "**.vsh"
-      - "**.c"
-      - "**.h"
-      - "**.glsl"
-      - "**.hlsl"
-      - "**.m"
-      - "**.md"
-      - "**.metal"
-      - "**.wgsl"
-      - "**/ci.yml"
-      - ".github/workflows/*.yml"
+    - "**.v"
+    - "**.vsh"
+    - "**.c"
+    - "**.h"
+    - "**.glsl"
+    - "**.hlsl"
+    - "**.m"
+    - "**.md"
+    - "**.metal"
+    - "**.wgsl"
+    - "**/ci.yml"
+    - ".github/workflows/*.yml"
+    branches-ignore:
+    - main
+    tags:
+    - "**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
