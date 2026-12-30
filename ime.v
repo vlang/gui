@@ -122,6 +122,7 @@ fn ime_on_update(data voidptr) {
 
 // ime_get_layout returns the vglyph Layout of the focused
 // text shape for composition bounds calculation.
+@[unsafe]
 fn ime_get_layout(data voidptr) &vglyph.Layout {
 	if data == unsafe { nil } {
 		return unsafe { nil }

@@ -58,13 +58,13 @@ pub enum AccessRole as u8 {
 // already exists.
 pub enum AccessState as u16 {
 	none      = 0
-	expanded  = 1   // disclosure/expand_panel open
-	selected  = 2   // tab, list item, menu item
-	checked   = 4   // toggle, checkbox
-	required  = 8   // form validation
-	invalid   = 16  // form validation error
-	busy      = 32  // async loading / progress
-	read_only = 64  // non-editable text field
+	expanded  = 1 // disclosure/expand_panel open
+	selected  = 2 // tab, list item, menu item
+	checked   = 4 // toggle, checkbox
+	required  = 8 // form validation
+	invalid   = 16 // form validation error
+	busy      = 32 // async loading / progress
+	read_only = 64 // non-editable text field
 	modal     = 128 // dialog
 	live      = 256 // value changes announced to screen reader
 }
@@ -97,6 +97,7 @@ pub fn (shape &Shape) has_a11y() bool {
 
 // make_a11y_info creates an AccessInfo with label and
 // description, returning nil when both are empty.
+@[unsafe]
 fn make_a11y_info(label string, description string) &AccessInfo {
 	if label.len > 0 || description.len > 0 {
 		return &AccessInfo{

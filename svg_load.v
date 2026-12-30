@@ -54,11 +54,11 @@ fn cached_svg_paths(paths []svg.TessellatedPath) []CachedSvgPath {
 	return out
 }
 
-fn cached_svg_text_gradient(fill_gradient_id string, gradients map[string]svg.SvgGradientDef) &vglyph.GradientConfig {
+fn cached_svg_text_gradient(fill_gradient_id string, gradients map[string]svg.SvgGradientDef) ?&vglyph.GradientConfig {
 	if fill_gradient_id.len == 0 {
-		return unsafe { nil }
+		return none
 	}
-	gdef := gradients[fill_gradient_id] or { return unsafe { nil } }
+	gdef := gradients[fill_gradient_id] or { return none }
 	mut stops := []vglyph.GradientStop{cap: gdef.stops.len}
 	for s in gdef.stops {
 		stops << vglyph.GradientStop{
@@ -104,7 +104,9 @@ fn cached_svg_text_draws(texts []svg.SvgText, scale f32, gradients map[string]sv
 			underline:      t.underline
 			strikethrough:  t.strikethrough
 			letter_spacing: t.letter_spacing * scale
-			gradient:       cached_svg_text_gradient(t.fill_gradient_id, gradients)
+			gradient:       cached_svg_text_gradient(t.fill_gradient_id, gradients) or {
+				unsafe { nil }
+			}
 			stroke_width:   t.stroke_width * scale
 			stroke_color:   if t.opacity < 1.0 {
 				Color{t.stroke_color.r, t.stroke_color.g, t.stroke_color.b, u8(f32(t.stroke_color.a) * t.opacity)}
