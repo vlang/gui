@@ -73,7 +73,7 @@ fn (mut cv ContainerView) generate_layout(mut w Window) Layout {
 			text_dir:              cv.text_dir
 			radius:                cv.radius
 			color:                 cv.color
-			fx:                    cv.make_effects()
+			fx:                    cv.make_effects() or { unsafe { nil } }
 			size_border:           cv.size_border
 			color_border:          cv.color_border
 			disabled:              cv.disabled
@@ -85,7 +85,7 @@ fn (mut cv ContainerView) generate_layout(mut w Window) Layout {
 			id_scroll:             cv.id_scroll
 			over_draw:             cv.over_draw
 			scroll_mode:           cv.scroll_mode
-			events:                cv.make_events()
+			events:                cv.make_events() or { unsafe { nil } }
 			hero:                  cv.hero
 			wrap:                  cv.wrap
 			overflow:              cv.overflow
@@ -388,7 +388,7 @@ fn (cv &ContainerView) make_a11y() &AccessInfo {
 	if cv.a11y != unsafe { nil } {
 		return cv.a11y
 	}
-	return make_a11y_info(cv.a11y_label, cv.a11y_description)
+	return unsafe { make_a11y_info(cv.a11y_label, cv.a11y_description) }
 }
 
 // derive_a11y_role returns the explicit role if set, otherwise
@@ -407,11 +407,11 @@ fn (cv &ContainerView) derive_a11y_role() AccessRole {
 	return .none
 }
 
-fn (cv &ContainerView) make_effects() &ShapeEffects {
+fn (cv &ContainerView) make_effects() ?&ShapeEffects {
 	if cv.shadow == unsafe { nil } && cv.gradient == unsafe { nil }
 		&& cv.border_gradient == unsafe { nil } && cv.shader == unsafe { nil }
 		&& cv.blur_radius == 0 {
-		return unsafe { nil }
+		return none
 	}
 	return &ShapeEffects{
 		shadow:          cv.shadow
@@ -422,13 +422,13 @@ fn (cv &ContainerView) make_effects() &ShapeEffects {
 	}
 }
 
-fn (cv &ContainerView) make_events() &EventHandlers {
+fn (cv &ContainerView) make_events() ?&EventHandlers {
 	if cv.on_click == unsafe { nil } && cv.on_char == unsafe { nil }
 		&& cv.on_keydown == unsafe { nil } && cv.on_mouse_move == unsafe { nil }
 		&& cv.on_mouse_up == unsafe { nil } && cv.on_hover == unsafe { nil }
 		&& cv.on_ime_commit == unsafe { nil } && cv.on_scroll == unsafe { nil }
 		&& cv.amend_layout == unsafe { nil } && cv.tooltip == unsafe { nil } {
-		return unsafe { nil }
+		return none
 	}
 	return &EventHandlers{
 		on_click:      cv.on_click

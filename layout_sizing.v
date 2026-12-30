@@ -647,12 +647,19 @@ fn layout_fill_widths(mut layout Layout) {
 
 fn layout_fill_widths_with_scratch(mut layout Layout, mut scratch DistributeScratch) {
 	if layout.parent == unsafe { nil } {
-		scratch.parent_total_child_widths.clear()
+		if scratch.parent_total_child_widths.len > 0 {
+			scratch.parent_total_child_widths.clear()
+		}
 		validate_weighted_root(layout)
+	}
+	if layout.children.len == 0 && layout.shape.axis != .top_to_bottom {
+		return
 	}
 	mut remaining_width := layout.shape.width - layout.shape.padding_width()
 
-	scratch.ensure_cap(layout.children.len)
+	if layout.children.len > 0 {
+		scratch.ensure_cap(layout.children.len)
+	}
 
 	if layout.shape.axis == .left_to_right {
 		mut has_explicit_weight := false
@@ -736,12 +743,19 @@ fn layout_fill_heights(mut layout Layout) {
 
 fn layout_fill_heights_with_scratch(mut layout Layout, mut scratch DistributeScratch) {
 	if layout.parent == unsafe { nil } {
-		scratch.parent_total_child_heights.clear()
+		if scratch.parent_total_child_heights.len > 0 {
+			scratch.parent_total_child_heights.clear()
+		}
 		validate_weighted_root(layout)
+	}
+	if layout.children.len == 0 && layout.shape.axis != .left_to_right {
+		return
 	}
 	mut remaining_height := layout.shape.height - layout.shape.padding_height()
 
-	scratch.ensure_cap(layout.children.len)
+	if layout.children.len > 0 {
+		scratch.ensure_cap(layout.children.len)
+	}
 
 	if layout.shape.axis == .top_to_bottom {
 		mut has_explicit_weight := false

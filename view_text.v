@@ -66,7 +66,7 @@ fn (mut tv TextView) generate_layout(mut window Window) Layout {
 			id:         tv.id
 			id_focus:   tv.id_focus
 			a11y_role:  .static_text
-			a11y:       make_a11y_info(a11y_label(tv.a11y_label, tv.text), tv.a11y_description)
+			a11y:       unsafe { make_a11y_info(a11y_label(tv.a11y_label, tv.text), tv.a11y_description) }
 			clip:       tv.clip
 			focus_skip: tv.focus_skip
 			disabled:   tv.disabled

@@ -75,19 +75,19 @@ fn test_has_a11y_allocated() {
 }
 
 fn test_make_a11y_info_both_empty() {
-	info := make_a11y_info('', '')
+	info := unsafe { make_a11y_info('', '') }
 	assert info == unsafe { nil }
 }
 
 fn test_make_a11y_info_label_only() {
-	info := make_a11y_info('Save', '')
+	info := unsafe { make_a11y_info('Save', '') }
 	assert info != unsafe { nil }
 	assert info.label == 'Save'
 	assert info.description == ''
 }
 
 fn test_make_a11y_info_both_set() {
-	info := make_a11y_info('Save', 'Save changes to disk')
+	info := unsafe { make_a11y_info('Save', 'Save changes to disk') }
 	assert info != unsafe { nil }
 	assert info.label == 'Save'
 	assert info.description == 'Save changes to disk'

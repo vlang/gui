@@ -20,6 +20,8 @@ const scratch_svg_transform_batches_retain_max = 1024
 const scratch_svg_transform_batches_shrink_to = 128
 const scratch_wrap_rows_retain_max = 4096
 const scratch_wrap_rows_shrink_to = 256
+const scratch_rtf_inline_indices_retain_max = 1024
+const scratch_rtf_inline_indices_shrink_to = 64
 
 struct WrapRowRange {
 	start int
@@ -44,6 +46,7 @@ mut:
 	svg_transform_batches      [][]f32
 	svg_transform_batches_used int
 	wrap_rows                  []WrapRowRange
+	rtf_inline_indices         []int
 }
 
 @[inline]
@@ -248,4 +251,19 @@ fn (mut pools ScratchPools) put_wrap_rows(mut scratch []WrapRowRange) {
 		scratch = []WrapRowRange{cap: scratch_wrap_rows_shrink_to}
 	}
 	pools.wrap_rows = scratch
+}
+
+@[inline]
+fn (mut pools ScratchPools) take_rtf_inline_indices() []int {
+	mut scratch := unsafe { pools.rtf_inline_indices }
+	scratch.clear()
+	return scratch
+}
+
+@[inline]
+fn (mut pools ScratchPools) put_rtf_inline_indices(mut scratch []int) {
+	if scratch.cap > scratch_rtf_inline_indices_retain_max {
+		scratch = []int{cap: scratch_rtf_inline_indices_shrink_to}
+	}
+	pools.rtf_inline_indices = scratch
 }

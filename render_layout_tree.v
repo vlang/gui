@@ -82,6 +82,10 @@ fn render_layout(mut layout Layout, bg_color Color, clip DrawClip, mut window Wi
 			width:  f32_max(0, sc.width - layout.shape.padding_width())
 			height: f32_max(0, sc.height - layout.shape.padding_height())
 		}
+		if layout.children.len > 0
+			&& (shape_clip.width <= 0 || shape_clip.height <= 0 || !rects_overlap(shape_clip, clip)) {
+			return
+		}
 		emit_renderer(shape_clip, mut window)
 	}
 
@@ -403,7 +407,10 @@ fn render_rtf(mut shape Shape, clip DrawClip, mut window Window) {
 			mut has_transform := false
 			mut transform := vglyph.AffineTransform{}
 			mut mixed_transform := false
-			mut inline_item_indices := []int{}
+			mut inline_item_indices := window.scratch.take_rtf_inline_indices()
+			defer {
+				window.scratch.put_rtf_inline_indices(mut inline_item_indices)
+			}
 			if shape.tc.rich_text != unsafe { nil } {
 				if draw_transform := shape.tc.rich_text.uniform_text_transform() {
 					has_transform = true

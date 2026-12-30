@@ -262,7 +262,7 @@ fn list_box_from_range(first_visible int, last_visible int, cfg ListBoxCfg, virt
 	}
 	list_label := a11y_label(cfg.a11y_label, cfg.id)
 	list_value_text := value_builder.str()
-	mut list_a11y := make_a11y_info(list_label, cfg.a11y_description)
+	mut list_a11y := unsafe { make_a11y_info(list_label, cfg.a11y_description) }
 	if list_value_text.len > 0 {
 		list_a11y = &AccessInfo{
 			label:       list_label
