@@ -52,8 +52,7 @@ fn test_weighted_row_and_column_distribution() {
 			width:      100
 			height:     400
 		}
-		children: [weighted_test_fill(1), weighted_test_fill(1),
-			weighted_test_fill(2)]
+		children: [weighted_test_fill(1), weighted_test_fill(1), weighted_test_fill(2)]
 	}
 	layout_parents(mut column, unsafe { nil })
 	layout_fill_widths(mut column)

@@ -194,22 +194,22 @@ fn data_grid_quick_filter_row(cfg DataGridCfg) View {
 			),
 			data_grid_indicator_button(gui_locale.str_clear, cfg.text_style_filter,
 				cfg.color_header_hover, clear_disabled, 0, fn [query_callback, query, input_id, input_focus_id] (_ &Layout, mut e Event, mut w Window) {
-				if query_callback == unsafe { nil } {
-					return
-				}
-				w.remove_animation('${input_id}:debounce')
-				data_grid_quick_filter_clear_debounce(input_id, mut w)
-				next := GridQueryState{
-					sorts:        query.sorts.clone()
-					filters:      query.filters.clone()
-					quick_filter: ''
-				}
-				query_callback(next, mut e, mut w)
-				if input_focus_id > 0 {
-					w.set_id_focus(input_focus_id)
-				}
-				e.is_handled = true
-			}),
+					if query_callback == unsafe { nil } {
+						return
+					}
+					w.remove_animation('${input_id}:debounce')
+					data_grid_quick_filter_clear_debounce(input_id, mut w)
+					next := GridQueryState{
+						sorts:        query.sorts.clone()
+						filters:      query.filters.clone()
+						quick_filter: ''
+					}
+					query_callback(next, mut e, mut w)
+					if input_focus_id > 0 {
+						w.set_id_focus(input_focus_id)
+					}
+					e.is_handled = true
+				}),
 		]
 	)
 }
@@ -250,12 +250,12 @@ fn data_grid_column_chooser_row(cfg DataGridCfg, is_open bool, focus_id u32) Vie
 		content: [
 			data_grid_indicator_button(chooser_label, cfg.text_style_filter,
 				cfg.color_header_hover, false, 0, fn [grid_id, focus_id] (_ &Layout, mut e Event, mut w Window) {
-				data_grid_toggle_column_chooser_open(grid_id, mut w)
-				if focus_id > 0 {
-					w.set_id_focus(focus_id)
-				}
-				e.is_handled = true
-			}),
+					data_grid_toggle_column_chooser_open(grid_id, mut w)
+					if focus_id > 0 {
+						w.set_id_focus(focus_id)
+					}
+					e.is_handled = true
+				}),
 		]
 	)
 	if is_open {
@@ -430,16 +430,16 @@ fn data_grid_pager_prev_button(cfg DataGridCfg, on_page_change fn (page int, mut
 	return data_grid_indicator_button(prev_arrow, cfg.text_style_header, cfg.color_header_hover,
 
 		!has_callback || is_first, data_grid_header_control_width + 10, fn [on_page_change, page_index, focus_id] (_ &Layout, mut e Event, mut w Window) {
-		if on_page_change == unsafe { nil } {
-			return
-		}
-		next := int_max(0, page_index - 1)
-		on_page_change(next, mut e, mut w)
-		if focus_id > 0 {
-			w.set_id_focus(focus_id)
-		}
-		e.is_handled = true
-	})
+			if on_page_change == unsafe { nil } {
+				return
+			}
+			next := int_max(0, page_index - 1)
+			on_page_change(next, mut e, mut w)
+			if focus_id > 0 {
+				w.set_id_focus(focus_id)
+			}
+			e.is_handled = true
+		})
 }
 
 fn data_grid_pager_next_button(cfg DataGridCfg, on_page_change fn (page int, mut e Event, mut w Window), page_index int, page_count int, focus_id u32, is_last bool, next_arrow string) View {
@@ -447,16 +447,16 @@ fn data_grid_pager_next_button(cfg DataGridCfg, on_page_change fn (page int, mut
 	return data_grid_indicator_button(next_arrow, cfg.text_style_header, cfg.color_header_hover,
 
 		!has_callback || is_last, data_grid_header_control_width + 10, fn [on_page_change, page_index, page_count, focus_id] (_ &Layout, mut e Event, mut w Window) {
-		if on_page_change == unsafe { nil } {
-			return
-		}
-		next := int_min(page_count - 1, page_index + 1)
-		on_page_change(next, mut e, mut w)
-		if focus_id > 0 {
-			w.set_id_focus(focus_id)
-		}
-		e.is_handled = true
-	})
+			if on_page_change == unsafe { nil } {
+				return
+			}
+			next := int_min(page_count - 1, page_index + 1)
+			on_page_change(next, mut e, mut w)
+			if focus_id > 0 {
+				w.set_id_focus(focus_id)
+			}
+			e.is_handled = true
+		})
 }
 
 fn data_grid_pager_spacer() View {

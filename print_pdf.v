@@ -252,8 +252,8 @@ fn pdf_build_svg_shading(renderer DrawSvg, name string, ctx PdfRenderContext) ?P
 	hex_stream := pdf_hex_encode(payload)
 	object_body :=
 		'<< /ShadingType 4 /ColorSpace /DeviceRGB /BitsPerCoordinate 16 /BitsPerComponent 8 ' +
-		'/BitsPerFlag 8 /Decode [${pdf_num(min_x)} ${pdf_num(max_x)} ${pdf_num(min_y)} ${pdf_num(max_y)} 0 1 0 1 0 1] /Length ${hex_stream.len} /Filter /ASCIIHexDecode >>\n' +
-		'stream\n${hex_stream}\nendstream'
+			'/BitsPerFlag 8 /Decode [${pdf_num(min_x)} ${pdf_num(max_x)} ${pdf_num(min_y)} ${pdf_num(max_y)} 0 1 0 1 0 1] /Length ${hex_stream.len} /Filter /ASCIIHexDecode >>\n' +
+			'stream\n${hex_stream}\nendstream'
 	return PdfSvgShadingObject{
 		ref:         PdfSvgShadingRef{
 			name:  name
@@ -317,12 +317,10 @@ fn pdf_draw_circle(mut out strings.Builder, ctx PdfRenderContext, x f32, y f32, 
 	k := f32(0.5522847498) * r
 
 	out.writeln('${pdf_num(cx + r)} ${pdf_num(cy)} m')
-	out.writeln('${pdf_num(cx + r)} ${pdf_num(cy + k)} ${pdf_num(cx + k)} ${pdf_num(cy + r)} ${pdf_num(cx)} ${pdf_num(
-		cy + r)} c')
+	out.writeln('${pdf_num(cx + r)} ${pdf_num(cy + k)} ${pdf_num(cx + k)} ${pdf_num(cy + r)} ${pdf_num(cx)} ${pdf_num(cy + r)} c')
 	out.writeln('${pdf_num(cx - k)} ${pdf_num(cy + r)} ${pdf_num(cx - r)} ${pdf_num(cy + k)} ${pdf_num(cx - r)} ${pdf_num(cy)} c')
 	out.writeln('${pdf_num(cx - r)} ${pdf_num(cy - k)} ${pdf_num(cx - k)} ${pdf_num(cy - r)} ${pdf_num(cx)} ${pdf_num(cy - r)} c')
-	out.writeln('${pdf_num(cx + k)} ${pdf_num(cy - r)} ${pdf_num(cx + r)} ${pdf_num(cy - k)} ${pdf_num(
-		cx + r)} ${pdf_num(cy)} c')
+	out.writeln('${pdf_num(cx + k)} ${pdf_num(cy - r)} ${pdf_num(cx + r)} ${pdf_num(cy - k)} ${pdf_num(cx + r)} ${pdf_num(cy)} c')
 	out.writeln(if fill { 'f' } else { 'S' })
 }
 
@@ -636,7 +634,8 @@ fn pdf_render_stream(renderers []Renderer, ctx PdfRenderContext, shading_refs ma
 				pdf_draw_image_placeholder(mut out, ctx, renderer)
 			}
 			DrawShadow, DrawBlur, DrawGradient, DrawGradientBorder, DrawCustomShader,
-			DrawFilterBegin, DrawFilterEnd, DrawFilterComposite, DrawNone {}
+			DrawFilterBegin, DrawFilterEnd, DrawFilterComposite, DrawNone {
+			}
 		}
 
 		if advance {
@@ -830,8 +829,8 @@ fn pdf_render_document(renderers []Renderer, source_width f32, source_height f32
 		content_obj_idx := page_obj_idx + 1
 		page_obj :=
 			'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pdf_num(page_width)} ${pdf_num(page_height)}]' +
-			' /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> ' +
-			'${extgstate} ${shading_resource} >> /Contents ${content_obj_idx} 0 R >>'
+				' /Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> ' +
+				'${extgstate} ${shading_resource} >> /Contents ${content_obj_idx} 0 R >>'
 		content_obj := '<< /Length ${stream.len} >>\nstream\n${stream}endstream'
 		objects << page_obj
 		objects << content_obj

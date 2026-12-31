@@ -73,8 +73,8 @@ pub const locale_de_de = Locale{
 
 	months_short: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov',
 		'Dez']!
-	months_full:  ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
-		'September', 'Oktober', 'November', 'Dezember']!
+	months_full:  ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September',
+		'Oktober', 'November', 'Dezember']!
 }
 
 pub const locale_ar_sa = Locale{

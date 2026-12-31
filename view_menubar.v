@@ -121,7 +121,7 @@ pub fn (mut window Window) menubar(cfg MenubarCfg) View {
 		padding:          c.padding
 		radius:           c.radius
 		// menu_build handles constructing root items and their submenus.
-		content: menu_build(c, 0, c.items, window)
+		content:          menu_build(c, 0, c.items, window)
 	)
 }
 

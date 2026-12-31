@@ -109,8 +109,8 @@ pub:
 	// Month names (0=Jan..11=Dec)
 	months_short [12]string = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
 		'Nov', 'Dec']!
-	months_full  [12]string = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
-		'September', 'October', 'November', 'December']!
+	months_full  [12]string = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+		'August', 'September', 'October', 'November', 'December']!
 }
 
 pub fn (l Locale) to_numeric_locale() NumericLocaleCfg {

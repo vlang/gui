@@ -583,12 +583,12 @@ fn data_grid_source_pager_row(cfg DataGridCfg, focus_id u32, state DataGridSourc
 	content << data_grid_indicator_button('◀', cfg.text_style_header, cfg.color_header_hover,
 
 		state.loading || !has_prev, data_grid_header_control_width + 10, fn [grid_id, kind, page_limit, focus_id] (_ &Layout, mut e Event, mut w Window) {
-		data_grid_source_prev_page(grid_id, kind, page_limit, mut w)
-		if focus_id > 0 {
-			w.set_id_focus(focus_id)
-		}
-		e.is_handled = true
-	})
+			data_grid_source_prev_page(grid_id, kind, page_limit, mut w)
+			if focus_id > 0 {
+				w.set_id_focus(focus_id)
+			}
+			e.is_handled = true
+		})
 	content << text(
 		text:       status
 		mode:       .single_line
@@ -597,12 +597,12 @@ fn data_grid_source_pager_row(cfg DataGridCfg, focus_id u32, state DataGridSourc
 	content << data_grid_indicator_button('▶', cfg.text_style_header, cfg.color_header_hover,
 
 		state.loading || !has_next, data_grid_header_control_width + 10, fn [grid_id, kind, page_limit, focus_id] (_ &Layout, mut e Event, mut w Window) {
-		data_grid_source_next_page(grid_id, kind, page_limit, mut w)
-		if focus_id > 0 {
-			w.set_id_focus(focus_id)
-		}
-		e.is_handled = true
-	})
+			data_grid_source_next_page(grid_id, kind, page_limit, mut w)
+			if focus_id > 0 {
+				w.set_id_focus(focus_id)
+			}
+			e.is_handled = true
+		})
 	content << row(
 		name:    'data_grid source pager spacer'
 		sizing:  fill_fill

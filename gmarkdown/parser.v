@@ -252,7 +252,7 @@ fn (mut p MdParser) try_table() bool {
 	trimmed := line.trim_space()
 	is_table_start := trimmed.starts_with('|') || is_table_separator(trimmed)
 		|| (trimmed.contains('|') && p.i + 1 < p.scanner.len()
-		&& is_table_separator(p.scanner.get_line(p.i + 1).trim_space()))
+			&& is_table_separator(p.scanner.get_line(p.i + 1).trim_space()))
 	if !is_table_start {
 		return false
 	}

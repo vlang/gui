@@ -63,8 +63,8 @@ fn test_tab_control_keydown_disabled_blocks_reorder() {
 	}
 	tab_control_on_keydown(true, ['one', 'two'], [false, false], 'one',
 		fn (_ string, mut _ Event, mut _ Window) {}, 0, true, fn [mut cap] (_ string, _ string, mut _ Window) {
-		cap.called = true
-	}, 'tabs', ['one', 'two'], mut e, mut w)
+			cap.called = true
+		}, 'tabs', ['one', 'two'], mut e, mut w)
 	assert !cap.called
 	assert !e.is_handled
 }

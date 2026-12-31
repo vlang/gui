@@ -51,8 +51,7 @@ pub mut:
 pub fn range_slider(cfg RangeSliderCfg) View {
 	mut c := cfg
 	if c.min >= c.max {
-		log.warn('range_slider.min (${c.min}) must be less than range_slider.max (${c.max}); adjusting max to ${
-			c.min + 1.0}')
+		log.warn('range_slider.min (${c.min}) must be less than range_slider.max (${c.max}); adjusting max to ${c.min + 1.0}')
 		c.max = c.min + 1.0
 	}
 
@@ -99,27 +98,27 @@ pub fn range_slider(cfg RangeSliderCfg) View {
 	id_focus := c.id_focus
 
 	return container(
-		name:      'range_slider_wrapper'
-		id:        c.id
-		id_focus:  c.id_focus
-		a11y_role: .slider
-		a11y:      &AccessInfo{
+		name:         'range_slider_wrapper'
+		id:           c.id
+		id_focus:     c.id_focus
+		a11y_role:    .slider
+		a11y:         &AccessInfo{
 			label:       a11y_label(c.a11y_label, c.id)
 			description: c.a11y_description
 			value_num:   c.value
 			value_min:   c.min
 			value_max:   c.max
 		}
-		width:     wrapper_width
-		height:    wrapper_height
-		disabled:  c.disabled
-		invisible: c.invisible
-		padding:   padding_none
-		sizing:    c.sizing
+		width:        wrapper_width
+		height:       wrapper_height
+		disabled:     c.disabled
+		invisible:    c.invisible
+		padding:      padding_none
+		sizing:       c.sizing
 		// Center the track within the wrapper
-		h_align: .center
-		v_align: .middle
-		axis:    if c.vertical { .top_to_bottom } else { .left_to_right }
+		h_align:      .center
+		v_align:      .middle
+		axis:         if c.vertical { .top_to_bottom } else { .left_to_right }
 		// Events handled by wrapper for larger hit target
 		on_click:     fn [slider_id, on_change, value, min, max, vertical, round_value] (layout &Layout, mut e Event, mut w Window) {
 			mut ev := &Event{

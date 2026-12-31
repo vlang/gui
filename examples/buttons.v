@@ -102,12 +102,11 @@ fn main_view(mut window gui.Window) gui.View {
 						color_border: gui.rgb(160, 160, 160)
 						padding:      gui.padding_medium
 						v_align:      .middle
-						content:      [gui.text(text: '${app.clicks}', min_width: 25),
-							gui.progress_bar(
-								width:   75
-								height:  gui.theme().text_style.size
-								percent: f32(math.fmod(f64(app.clicks) / 25.0, 1.0))
-							)]
+						content:      [gui.text(text: '${app.clicks}', min_width: 25), gui.progress_bar(
+							width:   75
+							height:  gui.theme().text_style.size
+							percent: f32(math.fmod(f64(app.clicks) / 25.0, 1.0))
+						)]
 						on_click:     click_handler
 					)),
 				]

@@ -70,12 +70,12 @@ pub fn (mut window Window) input_date(cfg InputDateCfg) View {
 		padding:   padding_none
 		content:   [
 			input(
-				id:               cfg.id
-				text:             cfg.date_format()
-				icon:             icon_calendar
-				placeholder:      cfg.placeholder
-				a11y_label:       cfg.a11y_label
-				a11y_description: cfg.a11y_description
+				id:                cfg.id
+				text:              cfg.date_format()
+				icon:              icon_calendar
+				placeholder:       cfg.placeholder
+				a11y_label:        cfg.a11y_label
+				a11y_description:  cfg.a11y_description
 				// on_text_changed:    cfg.on_text_changed
 				on_enter:          cfg.on_enter
 				on_click_icon:     fn [cfg] (_ &Layout, mut e Event, mut w Window) {

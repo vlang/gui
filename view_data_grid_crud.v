@@ -172,34 +172,34 @@ fn data_grid_crud_toolbar_row(cfg DataGridCfg, state DataGridCrudState, caps Gri
 		content:      [
 			data_grid_indicator_button(gui_locale.str_add, cfg.text_style_filter,
 				cfg.color_header_hover, !can_create || state.saving, 0, fn [grid_id, columns, on_selection_change, focus_id, scroll_id, page_size, page_index, on_page_change] (_ &Layout, mut e Event, mut w Window) {
-				data_grid_crud_add_row(grid_id, columns, on_selection_change, focus_id, scroll_id,
-					page_size, page_index, on_page_change, mut e, mut w)
-			}),
+					data_grid_crud_add_row(grid_id, columns, on_selection_change, focus_id, scroll_id,
+						page_size, page_index, on_page_change, mut e, mut w)
+				}),
 			data_grid_indicator_button(gui_locale.str_delete, cfg.text_style_filter,
 				cfg.color_header_hover, !can_delete || selected_count == 0 || state.saving, 0, fn [grid_id, selection, on_selection_change, focus_id] (_ &Layout, mut e Event, mut w Window) {
-				data_grid_crud_delete_selected(grid_id, selection, on_selection_change, focus_id, mut
-					e, mut w)
-			}),
+					data_grid_crud_delete_selected(grid_id, selection, on_selection_change, focus_id, mut
+						e, mut w)
+				}),
 			data_grid_indicator_button(gui_locale.str_save, cfg.text_style_filter,
 				cfg.color_header_hover, !has_unsaved || state.saving, 0, fn [grid_id, data_source, query, on_crud_error, on_rows_change, selection, on_selection_change, focus_id, has_source, caps] (_ &Layout, mut e Event, mut w Window) {
-				data_grid_crud_save(DataGridCrudSaveContext{
-					grid_id:             grid_id
-					data_source:         data_source
-					query:               query
-					on_crud_error:       on_crud_error
-					on_rows_change:      on_rows_change
-					selection:           selection
-					on_selection_change: on_selection_change
-					has_source:          has_source
-					caps:                caps
-					focus_id:            focus_id
-				}, mut e, mut w)
-			}),
+					data_grid_crud_save(DataGridCrudSaveContext{
+						grid_id:             grid_id
+						data_source:         data_source
+						query:               query
+						on_crud_error:       on_crud_error
+						on_rows_change:      on_rows_change
+						selection:           selection
+						on_selection_change: on_selection_change
+						has_source:          has_source
+						caps:                caps
+						focus_id:            focus_id
+					}, mut e, mut w)
+				}),
 			data_grid_indicator_button(gui_locale.str_cancel, cfg.text_style_filter,
 				cfg.color_header_hover,
 				(!has_unsaved && state.save_error.len == 0) || state.saving, 0, fn [grid_id, focus_id] (_ &Layout, mut e Event, mut w Window) {
-				data_grid_crud_cancel(grid_id, focus_id, mut e, mut w)
-			}),
+					data_grid_crud_cancel(grid_id, focus_id, mut e, mut w)
+				}),
 			row(
 				name:    'data_grid crud spacer'
 				sizing:  fill_fill

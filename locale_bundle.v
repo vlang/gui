@@ -66,59 +66,59 @@ pub fn locale_load(path string) !Locale {
 fn (b LocaleBundle) to_locale() Locale {
 	d := locale_en_us
 	return Locale{
-		id:       if b.id.len > 0 { b.id } else { d.id }
-		text_dir: parse_text_dir(b.text_dir)
-		number:   b.to_number_format(d.number)
-		date:     b.to_date_format(d.date)
-		currency: b.to_currency_format(d.currency)
+		id:                       if b.id.len > 0 { b.id } else { d.id }
+		text_dir:                 parse_text_dir(b.text_dir)
+		number:                   b.to_number_format(d.number)
+		date:                     b.to_date_format(d.date)
+		currency:                 b.to_currency_format(d.currency)
 		// Dialog
-		str_ok:     str_or(b.strings, 'ok', d.str_ok)
-		str_yes:    str_or(b.strings, 'yes', d.str_yes)
-		str_no:     str_or(b.strings, 'no', d.str_no)
-		str_cancel: str_or(b.strings, 'cancel', d.str_cancel)
+		str_ok:                   str_or(b.strings, 'ok', d.str_ok)
+		str_yes:                  str_or(b.strings, 'yes', d.str_yes)
+		str_no:                   str_or(b.strings, 'no', d.str_no)
+		str_cancel:               str_or(b.strings, 'cancel', d.str_cancel)
 		// CRUD / common actions
-		str_save:   str_or(b.strings, 'save', d.str_save)
-		str_delete: str_or(b.strings, 'delete', d.str_delete)
-		str_add:    str_or(b.strings, 'add', d.str_add)
-		str_clear:  str_or(b.strings, 'clear', d.str_clear)
-		str_search: str_or(b.strings, 'search', d.str_search)
-		str_filter: str_or(b.strings, 'filter', d.str_filter)
-		str_jump:   str_or(b.strings, 'jump', d.str_jump)
-		str_reset:  str_or(b.strings, 'reset', d.str_reset)
-		str_submit: str_or(b.strings, 'submit', d.str_submit)
+		str_save:                 str_or(b.strings, 'save', d.str_save)
+		str_delete:               str_or(b.strings, 'delete', d.str_delete)
+		str_add:                  str_or(b.strings, 'add', d.str_add)
+		str_clear:                str_or(b.strings, 'clear', d.str_clear)
+		str_search:               str_or(b.strings, 'search', d.str_search)
+		str_filter:               str_or(b.strings, 'filter', d.str_filter)
+		str_jump:                 str_or(b.strings, 'jump', d.str_jump)
+		str_reset:                str_or(b.strings, 'reset', d.str_reset)
+		str_submit:               str_or(b.strings, 'submit', d.str_submit)
 		// Status
-		str_loading:         str_or(b.strings, 'loading', d.str_loading)
-		str_loading_diagram: str_or(b.strings, 'loading_diagram', d.str_loading_diagram)
-		str_saving:          str_or(b.strings, 'saving', d.str_saving)
-		str_save_failed:     str_or(b.strings, 'save_failed', d.str_save_failed)
-		str_load_error:      str_or(b.strings, 'load_error', d.str_load_error)
-		str_error:           str_or(b.strings, 'error', d.str_error)
-		str_clean:           str_or(b.strings, 'clean', d.str_clean)
+		str_loading:              str_or(b.strings, 'loading', d.str_loading)
+		str_loading_diagram:      str_or(b.strings, 'loading_diagram', d.str_loading_diagram)
+		str_saving:               str_or(b.strings, 'saving', d.str_saving)
+		str_save_failed:          str_or(b.strings, 'save_failed', d.str_save_failed)
+		str_load_error:           str_or(b.strings, 'load_error', d.str_load_error)
+		str_error:                str_or(b.strings, 'error', d.str_error)
+		str_clean:                str_or(b.strings, 'clean', d.str_clean)
 		// Link context menu
-		str_open_link:    str_or(b.strings, 'open_link', d.str_open_link)
-		str_go_to_target: str_or(b.strings, 'go_to_target', d.str_go_to_target)
-		str_copy_link:    str_or(b.strings, 'copy_link', d.str_copy_link)
-		str_copied:       str_or(b.strings, 'copied', d.str_copied)
+		str_open_link:            str_or(b.strings, 'open_link', d.str_open_link)
+		str_go_to_target:         str_or(b.strings, 'go_to_target', d.str_go_to_target)
+		str_copy_link:            str_or(b.strings, 'copy_link', d.str_copy_link)
+		str_copied:               str_or(b.strings, 'copied', d.str_copied)
 		// Scrollbar
 		str_horizontal_scrollbar: str_or(b.strings, 'horizontal_scrollbar',
 			d.str_horizontal_scrollbar)
 		str_vertical_scrollbar:   str_or(b.strings, 'vertical_scrollbar', d.str_vertical_scrollbar)
 		// Data grid
-		str_columns:  str_or(b.strings, 'columns', d.str_columns)
-		str_selected: str_or(b.strings, 'selected', d.str_selected)
-		str_draft:    str_or(b.strings, 'draft', d.str_draft)
-		str_dirty:    str_or(b.strings, 'dirty', d.str_dirty)
-		str_matches:  str_or(b.strings, 'matches', d.str_matches)
-		str_page:     str_or(b.strings, 'page', d.str_page)
-		str_rows:     str_or(b.strings, 'rows', d.str_rows)
+		str_columns:              str_or(b.strings, 'columns', d.str_columns)
+		str_selected:             str_or(b.strings, 'selected', d.str_selected)
+		str_draft:                str_or(b.strings, 'draft', d.str_draft)
+		str_dirty:                str_or(b.strings, 'dirty', d.str_dirty)
+		str_matches:              str_or(b.strings, 'matches', d.str_matches)
+		str_page:                 str_or(b.strings, 'page', d.str_page)
+		str_rows:                 str_or(b.strings, 'rows', d.str_rows)
 		// Arrays
-		weekdays_short: to_fixed_7(b.weekdays_short, d.weekdays_short)
-		weekdays_med:   to_fixed_7(b.weekdays_med, d.weekdays_med)
-		weekdays_full:  to_fixed_7(b.weekdays_full, d.weekdays_full)
-		months_short:   to_fixed_12(b.months_short, d.months_short)
-		months_full:    to_fixed_12(b.months_full, d.months_full)
+		weekdays_short:           to_fixed_7(b.weekdays_short, d.weekdays_short)
+		weekdays_med:             to_fixed_7(b.weekdays_med, d.weekdays_med)
+		weekdays_full:            to_fixed_7(b.weekdays_full, d.weekdays_full)
+		months_short:             to_fixed_12(b.months_short, d.months_short)
+		months_full:              to_fixed_12(b.months_full, d.months_full)
 		// App translations
-		translations: b.translations
+		translations:             b.translations
 	}
 }
 

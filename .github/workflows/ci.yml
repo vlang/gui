@@ -40,7 +40,7 @@ jobs:
         run: v install vglyph
       - name: Install C development dependencies (headers and libs)
         if: runner.os == 'Linux'
-        run: v retry -- sudo apt -qq update && v retry -- sudo apt install libpango1.0-dev libfontconfig1-dev libfribidi-dev libharfbuzz-dev libfreetype-dev libgl1-mesa-dri xvfb libxcursor-dev libxi-dev libxrandr-dev freeglut3-dev dbus libdbus-1-dev libdbus-glib-1-2 libdbus-glib-1-dev
+        run: v retry -- sudo apt -qq update && v retry -- sudo apt install libpango1.0-dev libfontconfig1-dev libfribidi-dev libharfbuzz-dev libfreetype-dev libegl-dev libgl1-mesa-dri xvfb libxcursor-dev libxi-dev libxrandr-dev freeglut3-dev dbus libdbus-1-dev libdbus-glib-1-2 libdbus-glib-1-dev
       - name: Install development dependencies on macos (headers and libs)
         if: runner.os == 'macOS'
         run: v retry -- brew install pango harfbuzz freetype2
@@ -104,7 +104,7 @@ jobs:
         run: v install vglyph
       - name: Install X11/GL development dependencies (headers and libs)
         if: runner.os == 'Linux'
-        run: v retry -- sudo apt -qq update && v retry -- sudo apt install libpango1.0-dev libfontconfig1-dev libfribidi-dev libharfbuzz-dev libfreetype-dev libgl1-mesa-dri xvfb libxcursor-dev libxi-dev libxrandr-dev freeglut3-dev dbus libdbus-1-dev libdbus-glib-1-2 libdbus-glib-1-dev
+        run: v retry -- sudo apt -qq update && v retry -- sudo apt install libpango1.0-dev libfontconfig1-dev libfribidi-dev libharfbuzz-dev libfreetype-dev libegl-dev libgl1-mesa-dri xvfb libxcursor-dev libxi-dev libxrandr-dev freeglut3-dev dbus libdbus-1-dev libdbus-glib-1-2 libdbus-glib-1-dev
       - name: Install development dependencies on macos (headers and libs)
         if: runner.os == 'macOS'
         run: v retry -- brew install pango harfbuzz freetype2
@@ -325,12 +325,15 @@ jobs:
           if (-not (Get-Command pkg-config -ErrorAction SilentlyContinue)) {
             $pkgconf = Get-Command pkgconf -ErrorAction SilentlyContinue
             if ($pkgconf) {
+              # V's cmdexec.run invokes CreateProcessW without PATHEXT lookup, so
+              # a .cmd shim is ignored when resolving #pkgconfig flags on Windows.
               $shimDir = Join-Path $env:RUNNER_TEMP 'pkg-config-shim'
               New-Item -ItemType Directory -Force -Path $shimDir | Out-Null
-              Set-Content -Path (Join-Path $shimDir 'pkg-config.cmd') -Encoding ascii -Value @(
-                '@echo off',
-                '"' + $pkgconf.Source + '" %*'
-              )
+              Copy-Item -Path $pkgconf.Source -Destination (Join-Path $shimDir 'pkg-config.exe') -Force
+              $pkgconfDir = Split-Path -Parent $pkgconf.Source
+              Get-ChildItem -Path $pkgconfDir -Filter '*.dll' -ErrorAction SilentlyContinue | ForEach-Object {
+                Copy-Item -Path $_.FullName -Destination $shimDir -Force
+              }
               $shimDir | Add-Content -Path $env:GITHUB_PATH
               $env:PATH = "$shimDir;$env:PATH"
             }

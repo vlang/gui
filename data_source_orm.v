@@ -466,10 +466,10 @@ fn grid_orm_build_quick_filter(needle string, columns map[string]GridOrmColumnSp
 			continue
 		}
 		if col.case_insensitive {
-			or_parts << 'lower(${col.db_field}) like ? escape \'\\\''
+			or_parts << "lower(${col.db_field}) like ? escape '\\'"
 			params << '%${escaped_lower}%'
 		} else {
-			or_parts << '${col.db_field} like ? escape \'\\\''
+			or_parts << "${col.db_field} like ? escape '\\'"
 			params << '%${escaped_trimmed}%'
 		}
 	}
@@ -489,13 +489,13 @@ fn grid_orm_build_filter_clause(db_field string, op string, value string, case_i
 			'${target_field} = ?', target_value
 		}
 		'starts_with' {
-			'${target_field} like ? escape \'\\\'', '${grid_orm_escape_like(target_value)}%'
+			"${target_field} like ? escape '\\'", '${grid_orm_escape_like(target_value)}%'
 		}
 		'ends_with' {
-			'${target_field} like ? escape \'\\\'', '%${grid_orm_escape_like(target_value)}'
+			"${target_field} like ? escape '\\'", '%${grid_orm_escape_like(target_value)}'
 		}
 		else {
-			'${target_field} like ? escape \'\\\'', '%${grid_orm_escape_like(target_value)}%'
+			"${target_field} like ? escape '\\'", '%${grid_orm_escape_like(target_value)}%'
 		}
 	}
 
