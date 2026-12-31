@@ -416,21 +416,21 @@ fn is_keyword(ident string, lang MdCodeLanguage) bool {
 		}
 		.javascript {
 			return ident in ['async', 'await', 'break', 'case', 'catch', 'class', 'const', 'continue',
-				'debugger', 'default', 'delete', 'do', 'else', 'export', 'extends', 'false',
-				'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'let', 'new',
-				'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof',
-				'var', 'void', 'while', 'with', 'yield']
+				'debugger', 'default', 'delete', 'do', 'else', 'export', 'extends', 'false', 'finally',
+				'for', 'function', 'if', 'import', 'in', 'instanceof', 'let', 'new', 'null', 'return',
+				'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while',
+				'with', 'yield']
 		}
 		.typescript {
-			return ident in ['abstract', 'any', 'as', 'asserts', 'async', 'await', 'bigint',
-				'boolean', 'break', 'case', 'catch', 'class', 'const', 'constructor', 'continue',
-				'debugger', 'declare', 'default', 'delete', 'do', 'else', 'enum', 'export', 'extends',
-				'false', 'finally', 'for', 'from', 'function', 'get', 'if', 'implements', 'import',
-				'in', 'infer', 'instanceof', 'interface', 'is', 'keyof', 'let', 'module', 'namespace',
+			return ident in ['abstract', 'any', 'as', 'asserts', 'async', 'await', 'bigint', 'boolean',
+				'break', 'case', 'catch', 'class', 'const', 'constructor', 'continue', 'debugger',
+				'declare', 'default', 'delete', 'do', 'else', 'enum', 'export', 'extends', 'false',
+				'finally', 'for', 'from', 'function', 'get', 'if', 'implements', 'import', 'in',
+				'infer', 'instanceof', 'interface', 'is', 'keyof', 'let', 'module', 'namespace',
 				'never', 'new', 'null', 'number', 'object', 'package', 'private', 'protected',
-				'public', 'readonly', 'return', 'set', 'static', 'string', 'super', 'switch',
-				'symbol', 'this', 'throw', 'true', 'try', 'type', 'typeof', 'undefined', 'unique',
-				'unknown', 'var', 'void', 'while', 'with', 'yield']
+				'public', 'readonly', 'return', 'set', 'static', 'string', 'super', 'switch', 'symbol',
+				'this', 'throw', 'true', 'try', 'type', 'typeof', 'undefined', 'unique', 'unknown',
+				'var', 'void', 'while', 'with', 'yield']
 		}
 		.python {
 			return ident in ['False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await',
@@ -568,11 +568,11 @@ fn is_keyword(ident string, lang MdCodeLanguage) bool {
 			return ident in ['if', 'then', 'else', 'elif', 'fi', 'for', 'while', 'until', 'do',
 				'done', 'case', 'esac', 'in', 'function', 'select', 'time', 'coproc', 'return',
 				'exit', 'break', 'continue', 'shift', 'export', 'readonly', 'declare', 'local',
-				'typeset', 'unset', 'eval', 'exec', 'source', 'set', 'true', 'false', 'echo',
-				'printf', 'read', 'test', 'cd', 'pwd', 'ls', 'cp', 'mv', 'rm', 'mkdir', 'rmdir',
-				'chmod', 'chown', 'grep', 'sed', 'awk', 'find', 'xargs', 'cat', 'head', 'tail',
-				'sort', 'uniq', 'wc', 'tr', 'cut', 'tee', 'curl', 'wget', 'tar', 'gzip', 'git',
-				'docker', 'sudo', 'apt', 'yum', 'brew', 'pip', 'npm', 'yarn']
+				'typeset', 'unset', 'eval', 'exec', 'source', 'set', 'true', 'false', 'echo', 'printf',
+				'read', 'test', 'cd', 'pwd', 'ls', 'cp', 'mv', 'rm', 'mkdir', 'rmdir', 'chmod',
+				'chown', 'grep', 'sed', 'awk', 'find', 'xargs', 'cat', 'head', 'tail', 'sort',
+				'uniq', 'wc', 'tr', 'cut', 'tee', 'curl', 'wget', 'tar', 'gzip', 'git', 'docker',
+				'sudo', 'apt', 'yum', 'brew', 'pip', 'npm', 'yarn']
 		}
 		.html {
 			return ident in ['html', 'head', 'body', 'div', 'span', 'p', 'a', 'img', 'ul', 'ol',
@@ -583,10 +583,10 @@ fn is_keyword(ident string, lang MdCodeLanguage) bool {
 				'video', 'audio', 'source', 'template', 'slot', 'details', 'summary', 'dialog',
 				'color', 'background', 'margin', 'padding', 'border', 'display', 'position', 'width',
 				'height', 'font', 'text', 'align', 'flex', 'grid', 'float', 'clear', 'overflow',
-				'opacity', 'transform', 'transition', 'animation', 'cursor', 'none', 'block',
-				'inline', 'absolute', 'relative', 'fixed', 'sticky', 'static', 'inherit', 'initial',
-				'unset', 'auto', 'important', 'media', 'keyframes', 'import', 'var', 'calc', 'min',
-				'max', 'clamp', 'rgb', 'rgba', 'hsl', 'hsla']
+				'opacity', 'transform', 'transition', 'animation', 'cursor', 'none', 'block', 'inline',
+				'absolute', 'relative', 'fixed', 'sticky', 'static', 'inherit', 'initial', 'unset',
+				'auto', 'important', 'media', 'keyframes', 'import', 'var', 'calc', 'min', 'max',
+				'clamp', 'rgb', 'rgba', 'hsl', 'hsla']
 		}
 		.json {
 			return ident in ['true', 'false', 'null']

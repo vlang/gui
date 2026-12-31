@@ -78,8 +78,8 @@ fn test_theme_maker_applies_cfg_and_invariants() {
 		color_select:       orange
 		titlebar_dark:      true
 		// Ensure dialog title uses this "large" size
-		size_text_large: 22
-		text_style:      TextStyle{
+		size_text_large:    22
+		text_style:         TextStyle{
 			color:        black
 			size:         17
 			family:       base_font_name

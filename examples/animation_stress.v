@@ -238,10 +238,12 @@ fn start_wander(mut w gui.Window, id string) {
 	duration_ms := rand.int_in_range(1000, 3000) or { 2000 }
 
 	// Random easing for variety
-	easing := match rand.int_in_range(0, 5) {
+	easing := 
+	// occasional bounce is fun
+	match rand.int_in_range(0, 5) {
 		0 { gui.ease_in_out_quad }
 		1 { gui.ease_out_cubic }
-		2 { gui.ease_out_bounce } // occasional bounce is fun
+		2 { gui.ease_out_bounce }
 		3 { gui.ease_out_elastic }
 		else { gui.ease_linear }
 	} or { 0 }
@@ -282,7 +284,7 @@ fn start_wander(mut w gui.Window, id string) {
 			}
 		}
 		// Chain the next movement
-		on_done: fn [id] (mut w gui.Window) {
+		on_done:  fn [id] (mut w gui.Window) {
 			start_wander(mut w, id)
 		}
 	})

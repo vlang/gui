@@ -225,24 +225,24 @@ fn test_tree_keyboard_reorder_keeps_focus_on_moved_id() {
 	}
 	tree_on_keydown('tree', fn (_ string, mut _ Window) {},
 		fn (_ string, _ string, mut _ Window) {}, [
-		'a',
-		'b',
-		'c',
-	], true, fn [mut cap] (m string, b string, _ string, mut _ Window) {
-		cap.called = true
-		cap.moved = m
-		cap.before = b
-	}, {
-		'': ['a', 'b', 'c']
-	}, {
-		'a': 0
-		'b': 1
-		'c': 2
-	}, {
-		'a': ''
-		'b': ''
-		'c': ''
-	}, mut e, mut w)
+			'a',
+			'b',
+			'c',
+		], true, fn [mut cap] (m string, b string, _ string, mut _ Window) {
+			cap.called = true
+			cap.moved = m
+			cap.before = b
+		}, {
+			'': ['a', 'b', 'c']
+		}, {
+			'a': 0
+			'b': 1
+			'c': 2
+		}, {
+			'a': ''
+			'b': ''
+			'c': ''
+		}, mut e, mut w)
 	assert cap.called
 	assert cap.moved == 'b'
 	assert cap.before == 'a'
@@ -482,24 +482,24 @@ fn test_tree_keyboard_reorder_nested_siblings() {
 	}
 	tree_on_keydown('tree', fn (_ string, mut _ Window) {},
 		fn (_ string, _ string, mut _ Window) {}, ['src', 'main.v', 'util.v', 'tests'], true, fn [mut cap] (m string, b string, p string, mut _ Window) {
-		cap.called = true
-		cap.moved = m
-		cap.before = b
-		cap.parent_id = p
-	}, {
-		'':    ['src', 'tests']
-		'src': ['main.v', 'util.v']
-	}, {
-		'src':    0
-		'tests':  1
-		'main.v': 0
-		'util.v': 1
-	}, {
-		'src':    ''
-		'tests':  ''
-		'main.v': 'src'
-		'util.v': 'src'
-	}, mut e, mut w)
+			cap.called = true
+			cap.moved = m
+			cap.before = b
+			cap.parent_id = p
+		}, {
+			'':    ['src', 'tests']
+			'src': ['main.v', 'util.v']
+		}, {
+			'src':    0
+			'tests':  1
+			'main.v': 0
+			'util.v': 1
+		}, {
+			'src':    ''
+			'tests':  ''
+			'main.v': 'src'
+			'util.v': 'src'
+		}, mut e, mut w)
 	assert cap.called
 	assert cap.moved == 'util.v'
 	assert cap.before == 'main.v'

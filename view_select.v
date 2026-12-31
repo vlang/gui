@@ -79,14 +79,14 @@ pub fn (window &Window) select(cfg SelectCfg) View {
 
 	if is_open {
 		content << column( // dropdown
-			name: 'select dropdown'
-			id:   cfg.id + 'dropdown'
+			name:         'select dropdown'
+			id:           cfg.id + 'dropdown'
 			// Border props
 			size_border:  cfg.size_border
 			radius:       cfg.radius
 			color_border: cfg.color_border
 			// Background props
-			color: cfg.color
+			color:        cfg.color
 
 			// Layout props
 			min_height: 50

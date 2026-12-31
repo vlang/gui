@@ -53,13 +53,11 @@ fn windows_preflight_compiler() string {
 fn windows_preflight_check_compiler(compiler string) bool {
 	match compiler {
 		'msvc' {
-			return
-				windows_preflight_run('MSVC compiler', 'where.exe cl.exe', 'cl.exe was not found; Windows SDK may be missing')
+			return windows_preflight_run('MSVC compiler', 'where.exe cl.exe', 'cl.exe was not found; Windows SDK may be missing')
 				&& windows_preflight_run('MSVC linker', 'where.exe link.exe', 'link.exe was not found; Windows SDK may be missing')
 		}
 		'gcc' {
-			return
-				windows_preflight_run('MinGW GCC compiler', 'where.exe gcc.exe', 'msys2 mingw64 gcc.exe was not found')
+			return windows_preflight_run('MinGW GCC compiler', 'where.exe gcc.exe', 'msys2 mingw64 gcc.exe was not found')
 				&& windows_preflight_run('MinGW pkg-config text packages', 'pkg-config --exists pango freetype2', 'msys2 mingw64 pkg-config could not find pango or freetype2')
 		}
 		'clang' {

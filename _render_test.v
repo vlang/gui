@@ -679,8 +679,8 @@ fn test_renderer_guard_invalid_draw_svg_vertex_colors_count_mismatch() {
 	assert !renderer_valid_for_draw(Renderer(DrawSvg{
 		triangles:     [f32(0), 0, 10, 0, 0, 10]
 		color:         gg.Color{255, 255, 255, 255}
-		vertex_colors: [gg.Color{255, 0, 0, 255}, gg.Color{0, 255, 0, 255},
-			gg.Color{0, 0, 255, 255}, gg.Color{255, 255, 0, 255}]
+		vertex_colors: [gg.Color{255, 0, 0, 255}, gg.Color{0, 255, 0, 255}, gg.Color{0, 0, 255, 255},
+			gg.Color{255, 255, 0, 255}]
 		x:             0
 		y:             0
 		scale:         1

@@ -1638,12 +1638,11 @@ fn button_feature_rows(w &gui.Window, base_focus u32) []gui.View {
 			color_border: gui.rgb(160, 160, 160)
 			padding:      gui.padding_medium
 			v_align:      .middle
-			content:      [gui.text(text: '${app.button_clicks}', min_width: 25),
-				gui.progress_bar(
-					width:   75
-					height:  gui.theme().text_style.size
-					percent: progress
-				)]
+			content:      [gui.text(text: '${app.button_clicks}', min_width: 25), gui.progress_bar(
+				width:   75
+				height:  gui.theme().text_style.size
+				percent: progress
+			)]
 			on_click:     showcase_button_click
 		)),
 		showcase_button_row('Copy feedback', gui.button(

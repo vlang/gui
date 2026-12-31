@@ -116,14 +116,16 @@ fn main_view(window &gui.Window) gui.View {
 							h_align: .center
 							v_align: .middle
 							content: [gui.text(text: 'Overview panel')]
-						)]),
+						),
+					]),
 					gui.breadcrumb_item('details', 'Details', [
 						gui.column(
 							sizing:  gui.fill_fill
 							h_align: .center
 							v_align: .middle
 							content: [gui.text(text: 'Details panel')]
-						)]),
+						),
+					]),
 					gui.BreadcrumbItemCfg{
 						id:       'disabled'
 						label:    'Archived'
@@ -136,7 +138,8 @@ fn main_view(window &gui.Window) gui.View {
 							h_align: .center
 							v_align: .middle
 							content: [gui.text(text: 'Settings panel')]
-						)]),
+						),
+					]),
 				]
 				on_select: fn (id string, mut _e gui.Event, mut w gui.Window) {
 					w.state[App]().content_selected = id

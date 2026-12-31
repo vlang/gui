@@ -188,7 +188,7 @@ fn detail_view(mut window gui.Window) gui.View {
 			// HERO CARD - expanded version
 			// Same id as main_view's hero-card, so they morph together
 			gui.column(
-				id:      'hero-card'   // <-- matches main_view
+				id:      'hero-card'     // <-- matches main_view
 				hero:    true          // <-- enables hero transition
 				sizing:  gui.fill_fill // <-- now fills screen (was 120x80)
 				color:   gui.orange
@@ -258,7 +258,7 @@ fn tween_box(mut w gui.Window) {
 	target := if state.box_x < 300 { f32(400) } else { f32(50) }
 
 	w.animation_add(mut gui.TweenAnimation{
-		id:       'box_move'             // unique id prevents duplicates
+		id:       'box_move'               // unique id prevents duplicates
 		from:     state.box_x            // starting value
 		to:       target                 // ending value
 		duration: 500 * time.millisecond // animation length
@@ -320,7 +320,7 @@ fn bounce_anim(mut w gui.Window) {
 			s.spring_value = v
 		}
 		// Chain a second animation when this one completes
-		on_done: fn (mut w gui.Window) {
+		on_done:  fn (mut w gui.Window) {
 			w.animation_add(mut gui.TweenAnimation{
 				id:       'bounce_return'
 				from:     300

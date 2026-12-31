@@ -61,7 +61,7 @@ pub fn radio(cfg RadioCfg) View {
 
 	if cfg.label.len > 0 {
 		content << row(
-			name: 'radio label'
+			name:    'radio label'
 			// pad the label to the right so hover color is past
 			// end of text slightly.
 			padding: padding(0, pad_x_small, 0, 0)

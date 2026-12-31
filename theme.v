@@ -556,40 +556,40 @@ pub fn theme_maker(cfg &ThemeCfg) Theme {
 
 	return Theme{
 		...built_theme
-		n1: make_style(normal, built_theme.size_text_x_large)
-		n2: make_style(normal, built_theme.size_text_large)
-		n3: built_theme.text_style
-		n4: make_style(normal, built_theme.size_text_small)
-		n5: make_style(normal, built_theme.size_text_x_small)
-		n6: make_style(normal, built_theme.size_text_tiny)
+		n1:    make_style(normal, built_theme.size_text_x_large)
+		n2:    make_style(normal, built_theme.size_text_large)
+		n3:    built_theme.text_style
+		n4:    make_style(normal, built_theme.size_text_small)
+		n5:    make_style(normal, built_theme.size_text_x_small)
+		n6:    make_style(normal, built_theme.size_text_tiny)
 		// Bold
-		b1: make_style(bold, built_theme.size_text_x_large)
-		b2: make_style(bold, built_theme.size_text_large)
-		b3: make_style(bold, built_theme.size_text_medium)
-		b4: make_style(bold, built_theme.size_text_small)
-		b5: make_style(bold, built_theme.size_text_x_small)
-		b6: make_style(bold, built_theme.size_text_tiny)
+		b1:    make_style(bold, built_theme.size_text_x_large)
+		b2:    make_style(bold, built_theme.size_text_large)
+		b3:    make_style(bold, built_theme.size_text_medium)
+		b4:    make_style(bold, built_theme.size_text_small)
+		b5:    make_style(bold, built_theme.size_text_x_small)
+		b6:    make_style(bold, built_theme.size_text_tiny)
 		// Italic
-		i1: make_style(italic, built_theme.size_text_x_large)
-		i2: make_style(italic, built_theme.size_text_large)
-		i3: make_style(italic, built_theme.size_text_medium)
-		i4: make_style(italic, built_theme.size_text_small)
-		i5: make_style(italic, built_theme.size_text_x_small)
-		i6: make_style(italic, built_theme.size_text_tiny)
+		i1:    make_style(italic, built_theme.size_text_x_large)
+		i2:    make_style(italic, built_theme.size_text_large)
+		i3:    make_style(italic, built_theme.size_text_medium)
+		i4:    make_style(italic, built_theme.size_text_small)
+		i5:    make_style(italic, built_theme.size_text_x_small)
+		i6:    make_style(italic, built_theme.size_text_tiny)
 		// Bold+Italic
-		bi1: make_style(bold_italic, built_theme.size_text_x_large)
-		bi2: make_style(bold_italic, built_theme.size_text_large)
-		bi3: make_style(bold_italic, built_theme.size_text_medium)
-		bi4: make_style(bold_italic, built_theme.size_text_small)
-		bi5: make_style(bold_italic, built_theme.size_text_x_small)
-		bi6: make_style(bold_italic, built_theme.size_text_tiny)
+		bi1:   make_style(bold_italic, built_theme.size_text_x_large)
+		bi2:   make_style(bold_italic, built_theme.size_text_large)
+		bi3:   make_style(bold_italic, built_theme.size_text_medium)
+		bi4:   make_style(bold_italic, built_theme.size_text_small)
+		bi5:   make_style(bold_italic, built_theme.size_text_x_small)
+		bi6:   make_style(bold_italic, built_theme.size_text_tiny)
 		// Mono
-		m1: make_style(mono, built_theme.size_text_x_large + 1)
-		m2: make_style(mono, built_theme.size_text_large + 1)
-		m3: make_style(mono, built_theme.size_text_medium + 1)
-		m4: make_style(mono, built_theme.size_text_small + 1)
-		m5: make_style(mono, built_theme.size_text_x_small + 1)
-		m6: make_style(mono, built_theme.size_text_tiny + 1)
+		m1:    make_style(mono, built_theme.size_text_x_large + 1)
+		m2:    make_style(mono, built_theme.size_text_large + 1)
+		m3:    make_style(mono, built_theme.size_text_medium + 1)
+		m4:    make_style(mono, built_theme.size_text_small + 1)
+		m5:    make_style(mono, built_theme.size_text_x_small + 1)
+		m6:    make_style(mono, built_theme.size_text_tiny + 1)
 		// Icon Font
 		icon1: make_style(icon, built_theme.size_text_x_large)
 		icon2: make_style(icon, built_theme.size_text_large)
@@ -598,7 +598,7 @@ pub fn theme_maker(cfg &ThemeCfg) Theme {
 		icon5: make_style(icon, built_theme.size_text_x_small)
 		icon6: make_style(icon, built_theme.size_text_tiny)
 
-		menubar_style: MenubarStyle{
+		menubar_style:    MenubarStyle{
 			...built_theme.menubar_style
 			text_style_subtitle: TextStyle{
 				...bold
@@ -606,7 +606,7 @@ pub fn theme_maker(cfg &ThemeCfg) Theme {
 			}
 		}
 		// sel
-		select_style: SelectStyle{
+		select_style:     SelectStyle{
 			...built_theme.select_style
 			subheading_style: TextStyle{
 				...bold
@@ -668,7 +668,7 @@ pub fn theme_maker(cfg &ThemeCfg) Theme {
 			}
 		}
 		// markdown
-		markdown_style: MarkdownStyle{
+		markdown_style:   MarkdownStyle{
 			text:                normal
 			h1:                  make_style(bold, built_theme.size_text_x_large)
 			h2:                  make_style(bold, built_theme.size_text_large)

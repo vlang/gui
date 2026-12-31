@@ -35,13 +35,13 @@ fn main_view(mut window gui.Window) gui.View {
 	app := window.state[ContextMenuApp]()
 
 	return gui.column(
-		width:   w
-		height:  h
-		sizing:  gui.fixed_fixed
-		h_align: .center
-		content: [
+		width:    w
+		height:   h
+		sizing:   gui.fixed_fixed
+		h_align:  .center
+		content:  [
 			gui.column(
-				content: [
+				content:      [
 					gui.text(text: 'clicked: ${app.select_menu_id}'),
 					gui.text(
 						text:       'Right click on text'
@@ -51,7 +51,7 @@ fn main_view(mut window gui.Window) gui.View {
 						// ---------------------------------
 						// hide/show controlled by app state
 						// ---------------------------------
-						invisible: !app.show_context_menu
+						invisible:     !app.show_context_menu
 						// -------------------------------
 						// context menu is a floating menu
 						// -------------------------------
